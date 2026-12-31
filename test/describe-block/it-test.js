@@ -48,8 +48,23 @@ describe('DescribeBlock#it()', ({ it }) => {
         const testInterface = parent.createInterface();
 
         testInterface.it('test case', () => {});
+        testInterface.it('explicitly enabled', () => {}, { disabled: false });
 
         assertEqual(true, parent.testBlocks[0].disabled);
+        assertEqual(true, parent.testBlocks[1].disabled);
+    });
+
+    it('honors the disabled option for individual tests', () => {
+        const parent = new DescribeBlock({
+            namePath: [ 'parent' ],
+        });
+        const testInterface = parent.createInterface();
+
+        testInterface.it('disabled', () => {}, { disabled: true });
+        testInterface.it('enabled', () => {}, { disabled: false });
+
+        assertEqual(true, parent.testBlocks[0].disabled);
+        assertEqual(false, parent.testBlocks[1].disabled);
     });
 
     it('creates a disabled test block when no function is provided', () => {

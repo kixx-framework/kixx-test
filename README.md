@@ -61,6 +61,9 @@ Inside a `describe()` callback, you can use:
 - `xit(name, fn?)` to skip a test
 - `xdescribe(name, fn, opts?)` to skip a suite
 
+To skip a test conditionally, use `it(name, fn, { disabled: shouldSkip })`.
+A disabled suite always skips its tests, even if a test sets `disabled: false`.
+
 ```javascript
 import { describe } from 'kixx-test';
 import { assertEqual } from 'kixx-assert';
